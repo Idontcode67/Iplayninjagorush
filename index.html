@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html>
 <body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;">
-  <embed src="ninjago-rush.swf" width="640" height="480" quality="low">
   <script>
-    window.RufflePlayer = window.RufflePlayer || {};
-    window.RufflePlayer.config = {
-      "quality": "low",
-      "letterbox": "off"
-    };
     var s = document.createElement('script');
-    s.src = 'https://unpkg' + '.com/@ruffle-rs/ruffle';
+    s.src = 'https://cdn.jsdelivr' + '.net/npm/@awayfl/awayfl-player@latest/dist/embed.min.js';
+    s.onload = function() {
+      var player = new AWAYFL.Player(document.body, {
+        width: 640,
+        height: 480,
+        splash: '',
+        progress: { background: '#000' }
+      });
+      player.loadAndPlay('ninjago-rush.swf');
+    };
     document.body.appendChild(s);
   </script>
 </body>
