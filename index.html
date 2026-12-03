@@ -3,10 +3,18 @@
 <body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;">
   <embed src="ninjago-rush.swf" width="320" height="240" quality="low">
   <script>
+    const SPEED = 0.6;
+    const origPerfNow = performance.now.bind(performance);
+    const startPerf = origPerfNow();
+    performance.now = () => startPerf + (origPerfNow() - startPerf) * SPEED;
+
+    const origDateNow = Date.now;
+    const startDate = origDateNow();
+    Date.now = () => startDate + (origDateNow() - startDate) * SPEED;
+
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       "quality": "low",
-      "frameRate": 60,
       "autoplay": "on",
       "unmuteOverlay": "hidden",
       "letterbox": "off",
