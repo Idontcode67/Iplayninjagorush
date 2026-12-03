@@ -5,13 +5,21 @@
     var s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr' + '.net/npm/@awayfl/awayfl-player@latest/dist/embed.min.js';
     s.onload = function() {
-      var player = new AWAYFL.Player(document.body, {
+      var config = {
         width: 640,
         height: 480,
         splash: '',
-        progress: { background: '#000' }
-      });
-      player.loadAndPlay('ninjago-rush.swf');
+        progress: { background: '#000' },
+        runtime: ['https://cdn.jsdelivr' + '.net/npm/@awayfl/awayfl-player@latest/dist/runtime.js'],
+        binary: [{
+          path: 'ninjago-rush.swf',
+          resourceType: 'GAME',
+          name: 'Game',
+          meta: {}
+        }]
+      };
+      var player = new AWAYFL.Player(document.body, config);
+      player.loadAndPlay();
     };
     document.body.appendChild(s);
   </script>
