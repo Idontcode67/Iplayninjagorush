@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html>
-<body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;">
-  <embed src="ninjago-rush.swf" width="480" height="360" quality="low">
+<body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;">
+  <embed src="ninjago-rush.swf" width="320" height="240" quality="low">
   <script>
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       "quality": "low",
+      "autoplay": "on",
+      "unmuteOverlay": "hidden",
       "letterbox": "off",
-      "scale": "noborder",
       "warnOnUnsupportedContent": false,
-      "logLevel": "error"
+      "logLevel": "error",
+      "preferredRenderer": "webgl"
     };
     var s = document.createElement('script');
     s.src = 'https://unpkg' + '.com/@ruffle-rs/ruffle';
