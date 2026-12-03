@@ -1,16 +1,42 @@
 <!DOCTYPE html>
 <html>
-<body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;">
+<body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;font-family:sans-serif;">
+  <div id="hud" style="position:fixed;top:8px;left:8px;color:#0f0;background:rgba(0,0,0,0.7);padding:4px 8px;border-radius:4px;font-size:12px;pointer-events:none;z-index:9999;">
+    Speed: 60% [1:40% | 2:60% | 3:80% | 4:100%]
+  </div>
   <embed src="ninjago-rush.swf" width="320" height="240" quality="low">
   <script>
-    const SPEED = 0.6;
+    let speed = 0.6;
     const origPerfNow = performance.now.bind(performance);
-    const startPerf = origPerfNow();
-    performance.now = () => startPerf + (origPerfNow() - startPerf) * SPEED;
+    let lastRealPerf = origPerfNow();
+    let fakePerf = lastRealPerf;
+
+    performance.now = () => {
+      const now = origPerfNow();
+      fakePerf += (now - lastRealPerf) * speed;
+      lastRealPerf = now;
+      return fakePerf;
+    };
 
     const origDateNow = Date.now;
-    const startDate = origDateNow();
-    Date.now = () => startDate + (origDateNow() - startDate) * SPEED;
+    let lastRealDate = origDateNow();
+    let fakeDate = lastRealDate;
+
+    Date.now = () => {
+      const now = origDateNow();
+      fakeDate += (now - lastRealDate) * speed;
+      lastRealDate = now;
+      return Math.floor(fakeDate);
+    };
+
+    const speeds = { '1': 0.4, '2': 0.6, '3': 0.8, '4': 1.0 };
+    window.addEventListener('keydown', (e) => {
+      if (speeds[e.key]) {
+        speed = speeds[e.key];
+        document.getElementById('hud').textContent =
+          `Speed: ${Math.round(speed * 100)}% [1:40% | 2:60% | 3:80% | 4:100%]`;
+      }
+    });
 
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
