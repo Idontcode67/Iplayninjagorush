@@ -1,26 +1,17 @@
 <!DOCTYPE html>
 <html>
 <body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;">
+  <embed src="ninjago-rush.swf" width="480" height="360" quality="low">
   <script>
-    var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr' + '.net/npm/@awayfl/awayfl-player@latest/dist/embed.min.js';
-    s.onload = function() {
-      var config = {
-        width: 640,
-        height: 480,
-        splash: '',
-        progress: { background: '#000' },
-        runtime: ['https://cdn.jsdelivr' + '.net/npm/@awayfl/awayfl-player@latest/dist/runtime.js'],
-        binary: [{
-          path: 'ninjago-rush.swf',
-          resourceType: 'GAME',
-          name: 'Game',
-          meta: {}
-        }]
-      };
-      var player = new AWAYFL.Player(document.body, config);
-      player.loadAndPlay();
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      "quality": "low",
+      "letterbox": "off",
+      "frameRate": 30,
+      "scale": "noborder"
     };
+    var s = document.createElement('script');
+    s.src = 'https://unpkg' + '.com/@ruffle-rs/ruffle';
     document.body.appendChild(s);
   </script>
 </body>
