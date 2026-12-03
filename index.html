@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html>
-<body style="margin:0;background:#000;display:flex;justify-content:center;">
-  <embed src="ninjago-rush.swf" width="800" height="600">
+<body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;">
+  <embed src="ninjago-rush.swf" width="640" height="480" quality="low">
   <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      "quality": "low",
+      "letterbox": "off"
+    };
     var s = document.createElement('script');
     s.src = 'https://unpkg' + '.com/@ruffle-rs/ruffle';
     document.body.appendChild(s);
