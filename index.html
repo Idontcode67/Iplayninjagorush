@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
-<body style="margin:0;background:#000;">
+<body style="margin:0;background:#000;display:flex;justify-content:center;">
+  <embed src="ninjago-rush.swf" width="800" height="600">
   <script>
     var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr' + '.net/npm/swf2js@0.7.8/swf2js.min.js';
-    s.onload = function() { swf2js.load('ninjago-rush.swf'); };
+    s.src = 'https://unpkg' + '.com/@ruffle-rs/ruffle';
     document.body.appendChild(s);
   </script>
 </body>
